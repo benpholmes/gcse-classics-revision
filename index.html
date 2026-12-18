@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCR GCSE Classical Civilisation (J199) — Mock Revision Hub</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --surface-alt: #f3efe7;
+    --ink: #1c2434;
+    --muted: #5a6578;
+    --navy: #1d2b44;
+    --terracotta: #b84a39;
+    --terracotta-soft: #f9ebe8;
+    --gold: #a97c2b;
+    --gold-soft: #fbf4e4;
+    --green: #277350;
+    --green-soft: #e6f4ec;
+    --amber: #b36b00;
+    --amber-soft: #fff3de;
+    --border: #e5dfd3;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(28, 36, 52, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 24px 20px 20px;
+    border-bottom: 4px solid var(--terracotta);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+  .countdown-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  nav.tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .tabs-inner {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 18px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--surface-alt); color: var(--ink); }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+    background: var(--surface);
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .controls select, .btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .btn { font-weight: 600; transition: all 0.15s; }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-primary:hover { background: #2b3e60; }
+  .btn-green { background: var(--green-soft); color: var(--green); border-color: #b7e1cb; }
+  .btn-green:hover { background: #d4ecdf; }
+  .btn-amber { background: var(--amber-soft); color: var(--amber); border-color: #f4d6a0; }
+  .btn-amber:hover { background: #fde6be; }
+  .btn-terracotta { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .btn-terracotta:hover { background: #9c3b2c; }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .progress-track {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.25s;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .badge-p1 { background: var(--terracotta-soft); color: var(--terracotta); }
+  .badge-p2 { background: #e8eef7; color: var(--navy); }
+  .badge-topic { background: var(--surface-alt); color: var(--muted); }
+  .badge-got { background: var(--green-soft); color: var(--green); }
+  .badge-review { background: var(--amber-soft); color: var(--amber); }
+
+  .q-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 6px 0 18px;
+    color: var(--ink);
+  }
+  .answer-box {
+    display: none;
+    background: #fcfbf8;
+    border-left: 4px solid var(--terracotta);
+    padding: 16px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 16px;
+  }
+  .answer-box.visible { display: block; }
+  .answer-box h4 {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--terracotta);
+  }
+  .answer-box ul { margin: 8px 0 0; padding-left: 20px; }
+  .answer-box li { margin-bottom: 4px; }
+  .key-terms {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .action-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kbd-hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+  /* MCQ Styles */
+  .mcq-options { display: grid; gap: 10px; margin-top: 14px; }
+  .mcq-opt {
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--navy); background: #f5f7fb; }
+  .mcq-opt.correct { background: var(--green-soft); border-color: var(--green); color: #164b33; font-weight: 600; }
+  .mcq-opt.wrong { background: var(--terracotta-soft); border-color: var(--terracotta); color: #7c271b; }
+  .mcq-explain {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    font-size: 0.93rem;
+    display: none;
+  }
+  .mcq-explain.visible { display: block; }
+
+  /* Essay Drill Styles */
+  .essay-card { margin-bottom: 18px; }
+  .essay-prompt { font-size: 1.12rem; font-weight: 700; margin: 6px 0 10px; }
+  .essay-plan { display: none; margin-top: 14px; }
+  .essay-plan.visible { display: block; }
+  .essay-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .essay-col {
+    background: var(--surface-alt);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .essay-col h5 {
+    margin: 0 0 6px;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+  .essay-col ul { margin: 0; padding-left: 18px; }
+  .essay-col li { margin-bottom: 4px; }
+  .examiner-tip {
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: var(--gold-soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+  }
+
+  /* 3-Week Plan */
+  .week-card { margin-bottom: 18px; }
+  .week-card h3 { margin: 0 0 6px; color: var(--navy); }
+  .week-desc { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+  .plan-list { list-style: none; padding: 0; margin: 0; }
+  .plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 8px;
+    border-top: 1px solid var(--border);
+  }
+  .plan-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .plan-item.done label { text-decoration: line-through; color: var(--muted); }
+  .plan-day { font-weight: 700; color: var(--navy); margin-right: 6px; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
+  a { color: var(--terracotta); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .note-box {
+    background: var(--gold-soft);
+    border: 1px solid #ead8ad;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+  }
+  .footer-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  @media print {
+    nav.tabs, .controls, .card-actions, .kbd-hint, .footer-tools { display: none !important; }
+    .answer-box, .essay-plan { display: block !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="header-top">
+      <div>
+        <h1>OCR GCSE Classical Civilisation (J199)</h1>
+        <p class="subtitle">Paper 1: <strong>Myth &amp; Religion (J199/11)</strong> &nbsp;·&nbsp; Paper 2: <strong>War &amp; Warfare (J199/23)</strong></p>
+      </div>
+      <div class="countdown-pill" id="countdownPill">Mock Countdown</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="qa">1. Parent Q&amp;A Cards</button>
+    <button class="tab-btn" data-tab="mcq">2. Quick-Fire Quiz</button>
+    <button class="tab-btn" data-tab="essays">3. 8 &amp; 15-Mark Essay Drills</button>
+    <button class="tab-btn" data-tab="plan">4. 3-Week Mock Plan</button>
+    <button class="tab-btn" data-tab="papers">5. Past Papers &amp; Links</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: PARENT Q&A -->
+  <section id="tab-qa" class="panel active">
+    <div class="controls">
+      <select id="qaPaperFilter">
+        <option value="all">Both Papers (48 cards)</option>
+        <option value="p1">Paper 1: Myth &amp; Religion (24 cards)</option>
+        <option value="p2">Paper 2: War &amp; Warfare (24 cards)</option>
+      </select>
+      <select id="qaTopicFilter">
+        <option value="all">All Topics</option>
+      </select>
+      <select id="qaStatusFilter">
+        <option value="all">All Cards</option>
+        <option value="review">Needs Review Only</option>
+        <option value="unseen">Unrated Only</option>
+        <option value="got">Mastered Only</option>
+      </select>
+      <button class="btn" id="qaShuffleBtn">Shuffle</button>
+    </div>
+
+    <div class="stats-bar">
+      <span id="qaCounter">Card 1 of 48</span>
+      <div class="progress-track"><div class="progress-fill" id="qaProgressFill" style="width:0%"></div></div>
+      <span id="qaMasteryText">0 / 48 mastered</span>
+    </div>
+
+    <div class="card" id="qaCardContainer"></div>
+    <p class="kbd-hint">Shortcuts: <strong>Space</strong> reveal answer · <strong>← / →</strong> previous / next card · <strong>1</strong> Got it · <strong>2</strong> Needs review</p>
+  </section>
+
+  <!-- TAB 2: MULTIPLE CHOICE QUIZ -->
+  <section id="tab-mcq" class="panel">
+    <div class="controls">
+      <select id="mcqPaperFilter">
+        <option value="all">Both Papers (24 questions)</option>
+        <option value="p1">Paper 1: Myth &amp; Religion (12 questions)</option>
+        <option value="p2">Paper 2: War &amp; Warfare (12 questions)</option>
+      </select>
+      <button class="btn btn-primary" id="mcqRestartBtn">Start / Reshuffle Quiz</button>
+      <span id="mcqScoreBadge" style="margin-left:auto;font-weight:700;color:var(--navy);">Score: 0 / 0</span>
+    </div>
+    <div class="card" id="mcqContainer"></div>
+  </section>
+
+  <!-- TAB 3: ESSAY DRILLS -->
+  <section id="tab-essays" class="panel">
+    <div class="note-box">
+      <strong>How OCR marks J199 essays:</strong> Roughly <strong>60% AO1</strong> (accurate prescribed sources, quotes, visual details, historical context) and <strong>40% AO2</strong> (clear argument, weighing both sides, and a firm judgement). In <strong>Paper 1 (Myth &amp; Religion)</strong>, 15-mark essays almost always reward comparing <strong>both Greece and Rome</strong>.
+    </div>
+    <div class="controls">
+      <select id="essayPaperFilter">
+        <option value="all">Both Papers (10 exam questions)</option>
+        <option value="p1">Paper 1: Myth &amp; Religion (5 questions)</option>
+        <option value="p2">Paper 2: War &amp; Warfare (5 questions)</option>
+      </select>
+      <button class="btn" id="essayExpandAllBtn">Show / Hide All Mark-Scheme Plans</button>
+    </div>
+    <div id="essayList"></div>
+  </section>
+
+  <!-- TAB 4: 3-WEEK MOCK PLAN -->
+  <section id="tab-plan" class="panel">
+    <div class="note-box">
+      <strong>Built for 18 Dec 2026 – 8 Jan 2027:</strong> Short 30–45 minute sessions, light over Christmas Eve–Boxing Day, finishing with timed past-paper practice. Tick each session off as you go — progress saves automatically in this browser.
+    </div>
+    <div class="stats-bar">
+      <span id="planCounter">0 of 15 sessions completed</span>
+      <div class="progress-track"><div class="progress-fill" id="planProgressFill" style="width:0%"></div></div>
+    </div>
+    <div id="planContainer"></div>
+  </section>
+
+  <!-- TAB 5: PAST PAPERS & LINKS -->
+  <section id="tab-papers" class="panel">
+    <div class="note-box">
+      <strong>Two reminders before opening a paper:</strong> (1) Always open the <strong>Insert</strong> alongside the Question Paper — the source photos and text extracts live in the Insert. (2) Check with her teacher before attempting <strong>June 2025</strong> in case the school uses it for mocks (most schools use the locked June 2026 paper).
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--terracotta);">Paper 1 — J199/11: Myth and Religion</h3>
+      <table>
+        <thead><tr><th>Exam Series</th><th>Official OCR PDFs</th></tr></thead>
+        <tbody>
+          <tr><td><strong>June 2025</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/753285-question-paper-myth-and-religion.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/753286-question-paper-myth-and-religion-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/753383-mark-scheme-myth-and-religion.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/753244-examiners-report-myth-and-religion.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2024</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/727540-question-paper-myth-and-religion.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727541-question-paper-myth-and-religion-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727641-mark-scheme-myth-and-religion.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727502-examiners-report-myth-and-religion.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2023</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/704766-question-paper-myth-and-religion.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704767-question-paper-myth-and-religion-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704871-mark-scheme-myth-and-religion.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704727-examiners-report-myth-and-religion.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2022</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/677836-question-paper-myth-and-religion.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/677837-question-paper-myth-and-religion-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/677950-mark-scheme-myth-and-religion.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/688275-examiners-report-myth-and-religion.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>Nov 2021</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/667526-question-paper-myth-and-religion.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/667525-question-paper-myth-and-religion-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/667535-mark-scheme-myth-and-religion.pdf">Mark Scheme</a></td></tr>
+          <tr><td><strong>Sample</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/315241-unit-j199-11-myth-and-religion-sample-assessment-material.pdf">Sample Assessment Material (QP + MS)</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);">Paper 2 — J199/23: War and Warfare</h3>
+      <table>
+        <thead><tr><th>Exam Series</th><th>Official OCR PDFs</th></tr></thead>
+        <tbody>
+          <tr><td><strong>June 2025</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/753293-question-paper-war-and-warfare.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/753294-question-paper-war-and-warfare-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/753240-examiners-report-war-and-warfare.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2024</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/727548-question-paper-war-and-warfare.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727549-question-paper-war-and-warfare-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727645-mark-scheme-war-and-warfare.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/727498-examiners-report-war-and-warfare.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2023</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/704774-question-paper-war-and-warfare.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704775-question-paper-war-and-warfare-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704875-mark-scheme-war-and-warfare.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/704723-examiners-report-war-and-warfare.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>June 2022</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/677844-question-paper-war-and-warfare.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/677845-question-paper-war-and-warfare-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/677954-mark-scheme-war-and-warfare.pdf">Mark Scheme</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/688271-examiners-report-war-and-warfare.pdf">Examiners' Report</a></td></tr>
+          <tr><td><strong>Nov 2021</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/667534-question-paper-war-and-warfare.pdf">Question Paper</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/667533-question-paper-war-and-warfare-insert.pdf">Insert</a> · <a target="_blank" href="https://www.ocr.org.uk/Images/667539-mark-scheme-war-and-warfare.pdf">Mark Scheme</a></td></tr>
+          <tr><td><strong>Sample</strong></td><td><a target="_blank" href="https://www.ocr.org.uk/Images/315252-unit-j199-23-war-and-warfare-sample-assessment-material.pdf">Sample Assessment Material (QP + MS)</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Extra Free Revision Hubs</h3>
+      <ul style="margin:0;padding-left:20px;">
+        <li><a target="_blank" href="https://warwick.ac.uk/fac/arts/classics/warwickclassicsnetwork/stoa/classciv/gcse/myth/">Warwick Classics Network — Myth &amp; Religion</a> (free university guides, podcasts &amp; source walkthroughs)</li>
+        <li><a target="_blank" href="https://warwick.ac.uk/fac/arts/classics/warwickclassicsnetwork/stoa/classciv/gcse/warfare/">Warwick Classics Network — War &amp; Warfare</a> (free module sheets, visual source notes &amp; lectures)</li>
+        <li><a target="_blank" href="https://www.savemyexams.com/gcse/history/ocr/classical-civilisation/past-papers/">Save My Exams — OCR J199 Past Papers Hub</a></li>
+        <li><a target="_blank" href="https://www.classicstuition.com/past-papers/past-papers-gcse-classical-civilisation/">Classics Tuition — Past Papers (includes June 2019)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer-tools">
+    <span>Progress saves automatically in this browser.</span>
+    <div class="action-group">
+      <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn btn-sm" id="resetProgressBtn">Reset Progress</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const QA_CARDS = [
+  // PAPER 1: MYTH & RELIGION (24 cards across 1.1 - 1.8)
+  { id:"p1-1", paper:"p1", topic:"1.1 The Gods", q:"Name the Roman equivalents and key symbols of: Zeus, Athena, Poseidon, Aphrodite, Ares, and Demeter.", a:"Quick-fire matching drill (a classic 1-4 mark opener in OCR Paper 1).", points:[
+    "Zeus = Jupiter (thunderbolt, eagle, sceptre)",
+    "Athena = Minerva (owl, aegis, helmet/spear, olive tree)",
+    "Poseidon = Neptune (trident, horse, sea creatures)",
+    "Aphrodite = Venus (dove, mirror, shell, Eros/Cupid)",
+    "Ares = Mars (spear, helmet, shield — much more respected in Rome as father of Romulus)",
+    "Demeter = Ceres (wheat/corn sheaf, torch)"
+  ], terms:"anthropomorphism, epithets, Olympians" },
+
+  { id:"p1-2", paper:"p1", topic:"1.1 The Gods", q:"Why did Greeks and Romans give gods 'epithets' (like Athena Polias or Jupiter Optimus Maximus)?", a:"Epithets pinned down the exact role, power, or local shrine of a god being worshipped.", points:[
+    "Gods had many responsibilities — an epithet targeted the right aspect (e.g. Athena Nike = Victory; Athena Parthenos = Maiden; Athena Polias = Protector of the City).",
+    "Jupiter Optimus Maximus ('Best and Greatest') emphasised his role as supreme protector of the Roman state on the Capitoline Hill.",
+    "Using the right epithet in prayer/sacrifice ensured the god heard and responded properly (orthopraxy)."
+  ], terms:"epithet, Athena Polias, Jupiter Optimus Maximus, do ut des" },
+
+  { id:"p1-3", paper:"p1", topic:"1.1 The Gods", q:"In the Homeric Hymn to Demeter, how does Demeter react to Persephone's abduction, and what is the compromise?", a:"Prescribed literary source for 1.1 & 1.8.", points:[
+    "Hades abducts Persephone with Zeus' permission while she picks flowers (a narcissus).",
+    "Demeter wanders in disguise (as an old woman at Eleusis), withdraws fertility, and causes a famine that threatens both mortals and the gods' sacrifices.",
+    "Zeus sends Hermes to bring Persephone back, but Hades gives her pomegranate seed(s) to eat.",
+    "Compromise: Persephone spends one-third of the year in the Underworld (winter) and two-thirds with Demeter (spring/summer) — an aetiological myth explaining the seasons and the Eleusinian Mysteries."
+  ], terms:"Homeric Hymn to Demeter, Eleusis, aetiological myth, pomegranate seed" },
+
+  { id:"p1-4", paper:"p1", topic:"1.2 Heracles / Hercules", q:"What are the 12 Labours of Heracles depicted on the metopes of the Temple of Zeus at Olympia, and why did he have to do them?", a:"Prescribed visual source: 12 metopes (6 on east porch, 6 on west porch) of the Temple of Zeus at Olympia.", points:[
+    "Driven mad by Hera, Heracles killed his wife Megara and children; as penance, the Delphic Oracle ordered him to serve King Eurystheus of Tiryns/Mycenae.",
+    "Key metopes to know in detail: Nemean Lion (shown young/beardless, resting foot on lion), Cretan Bull (dramatic diagonal composition), Stymphalian Birds (Athena seated on a rock), Augean Stables (Athena directing him with spear), Apples of the Hesperides (Atlas holding apples while Heracles holds the sky with Athena helping), Cerberus.",
+    "The metopes show Heracles ageing from a youth to a bearded mature hero — a model of endurance and divine support (Athena)."
+  ], terms:"metopes, Temple of Zeus at Olympia, Eurystheus, Hera, Athena" },
+
+  { id:"p1-5", paper:"p1", topic:"1.2 Heracles / Hercules", q:"How does Ovid (Metamorphoses Book 9) present the death and apotheosis of Hercules?", a:"Prescribed literary source for 1.2.", points:[
+    "The centaur Nessus tries to abduct Hercules' wife Deianira; shot by Hercules' Hydra-poisoned arrow, Nessus tricks Deianira into saving his blood as a 'love charm'.",
+    "When Deianira fears Hercules loves Iole, she sends him a tunic soaked in Nessus' blood. It burns his flesh terribly.",
+    "Hercules builds his own funeral pyre on Mount Oeta, gives his bow to Philoctetes, and lies down calmly like a guest at a banquet.",
+    "Jupiter burns away his mortal part (from Alcmene) and raises his immortal divine part to Olympus (apotheosis)."
+  ], terms:"Ovid Metamorphoses 9, Nessus, Deianira, Mount Oeta, apotheosis" },
+
+  { id:"p1-6", paper:"p1", topic:"1.2 Heracles / Hercules", q:"How is Hercules presented in Virgil's Aeneid Book 8 (the story of Hercules and Cacus), and why does Virgil include it?", a:"Prescribed literary source for 1.2 & 1.6.", points:[
+    "King Evander tells Aeneas how Hercules killed the fire-breathing monster Cacus, who had stolen Geryon's cattle and hidden them in a cave on the Aventine Hill.",
+    "Hercules tears off the mountain peak and strangles Cacus — bringing order and civilisation to the future site of Rome (explaining the Ara Maxima altar).",
+    "Political symbolism: Hercules = civilising hero conquering chaos/barbarism, foreshadowing Aeneas and Emperor Augustus."
+  ], terms:"Virgil Aeneid 8, Evander, Cacus, Ara Maxima, Aventine Hill" },
+
+  { id:"p1-7", paper:"p1", topic:"1.3 Temples", q:"What are the key architectural differences between a Greek temple (e.g. Parthenon) and a Roman temple (e.g. Temple of Portunus)?", a:"High-frequency comparison question in Paper 1.", points:[
+    "Approach: Greek temples had steps all the way round (stylobate) so you could approach from any side; Roman temples sat on a high podium with steps only at the front (frontal emphasis).",
+    "Columns: Greek temples were peripteral (free-standing columns all round); Roman temples like Portunus were pseudoperipteral (free-standing porch columns, engaged half-columns along the cella walls).",
+    "Orders: Parthenon uses Doric outside (with Ionic frieze inside); Temple of Portunus uses Ionic; Pantheon uses Corinthian porch + concrete dome with oculus."
+  ], terms:"stylobate, podium, cella/naos, pronaos, peripteral, pseudoperipteral, pediment" },
+
+  { id:"p1-8", paper:"p1", topic:"1.3 Temples", q:"Describe the key features of the Pantheon in Rome and why it was so impressive.", a:"Prescribed visual source for 1.3.", points:[
+    "Originally built by Marcus Agrippa (whose inscription 'M·AGRIPPA·L·F·COS·TERTIVM·FECIT' remains on the front), rebuilt in its current form by Emperor Hadrian (c. AD 118–125).",
+    "Dedicated to 'all the gods'; combines a traditional Greek-style Corinthian porch (8 granite columns) with a revolutionary cylindrical concrete rotunda.",
+    "Massive coffered concrete dome (43.3m diameter — equal to its height) with lighter materials (pumice) towards the top and a central oculus open to the sky."
+  ], terms:"Pantheon, Agrippa, Hadrian, rotunda, coffers, oculus, Corinthian" },
+
+  { id:"p1-9", paper:"p1", topic:"1.3 Temples", q:"Walk through the main stages of a Greek vs Roman animal sacrifice — and what was the role of the haruspex and augur in Rome?", a:"Core 1.3 religious practice question.", points:[
+    "Procession (pompe) leading an unblemished animal (decorated with garlands/ribbons) to the outdoor altar in front of the temple.",
+    "Purification: sprinkling water/barley (Greece) or mola salsa — salted flour — and wine on the animal's head (Rome); silence called (favete linguis) while a flute plays to drown bad omens.",
+    "Animal nods consent, stunned/slaughtered, blood poured on altar, thigh bones/fat burned for the gods (smoke rises), meat cooked and shared in a communal feast.",
+    "Roman specialists: Haruspex inspected the entrails (especially the liver) to check the gods accepted the sacrifice; Augur read omens from the flight/feeding of birds (auspices)."
+  ], terms:"altar, mola salsa, haruspex, augur, Pontifex Maximus, Vestal Virgins" },
+
+  { id:"p1-10", paper:"p1", topic:"1.4 Foundation Stories", q:"How did Athens' foundation myth (Athena vs Poseidon + Theseus) shape Athenian identity?", a:"Prescribed topic 1.4 (and Parthenon West Pediment + Plutarch's Theseus).", points:[
+    "Contest of Athena and Poseidon for patronage of Athens (shown on the Parthenon West Pediment): Poseidon struck the Acropolis rock producing a saltwater spring; Athena gave the olive tree (oil, food, timber, wealth) and won.",
+    "Theseus united the villages of Attica into one city (synoikismos), cleared the road from Troezen of bandits (Sciron, Procrustes, Sinis — shown on the Theseus Kylix), killed the Minotaur in Crete, and was praised by Plutarch as a proto-democratic champion of the weak."
+  ], terms:"synoikismos, Theseus Kylix, Parthenon West Pediment, Minotaur, Plutarch" },
+
+  { id:"p1-11", paper:"p1", topic:"1.4 Foundation Stories", q:"How does Livy tell the foundation of Rome (Aeneas, Romulus & Remus), and how does Plutarch compare Theseus and Romulus?", a:"Prescribed literary sources: Livy Book 1 & Plutarch's Comparison of Theseus and Romulus.", points:[
+    "Livy links Rome to both Trojan nobility (Aeneas escaping Troy, marrying Lavinia, founding Lavinium) and divine martial blood (twins Romulus & Remus fathered by Mars on Vestal Virgin Rhea Silvia, suckled by the she-wolf / lupa).",
+    "Conflict over where to build: Remus sees 6 vultures first, Romulus sees 12; Remus mocks and jumps over Romulus' wall and is killed (either by Romulus or Celer) — establishing Rome's ruthless protection of its boundaries.",
+    "Plutarch notes similarities (both born of gods, strong, founded great cities, had troubled relationships with women) and differences (Theseus chose heroism voluntarily and united an existing people peacefully; Romulus was forced by survival, created a city from scratch, but killed his brother)."
+  ], terms:"Livy, Aeneas, Rhea Silvia, lupa, auspices, Plutarch" },
+
+  { id:"p1-12", paper:"p1", topic:"1.5 Festivals", q:"What were the key features of the Great Panathenaia in Athens, and how is it linked to the Parthenon?", a:"Core Greek festival in 1.5.", points:[
+    "Held every 4 years in summer to celebrate Athena's birthday (smaller Panathenaia annually).",
+    "Grand procession from the Kerameikos through the Agora up to the Acropolis (depicted on the Parthenon's continuous Ionic frieze!), carrying a newly woven saffron/purple peplos robe for the ancient wooden statue (xoanon) of Athena Polias.",
+    "Hecatomb (sacrifice of ~100 cattle) and huge communal meat feast; athletic, musical, and equestrian competitions (prizes = Panathenaic amphorae filled with sacred olive oil)."
+  ], terms:"Great Panathenaia, peplos, Parthenon Ionic frieze, hecatomb, Panathenaic amphora" },
+
+  { id:"p1-13", paper:"p1", topic:"1.5 Festivals", q:"What happened at the City Dionysia in Athens, and why was it politically as well as religiously important?", a:"Core Greek festival in 1.5.", points:[
+    "Held in spring (March) in honour of Dionysus Eleuthereus — right when sailing season opened so allies and foreigners packed Athens.",
+    "Included procession carrying Dionysus' statue to the Theatre of Dionysus, sacrifices, dithyrambs, and 3 days of tragedy/satyr plays + comedy competitions.",
+    "Civic & political display: Delian League tribute was paraded in the theatre, war orphans raised by the state were presented in armour, and benefactors were honoured."
+  ], terms:"City Dionysia, Theatre of Dionysus, dithyramb, choregos, Delian League tribute" },
+
+  { id:"p1-14", paper:"p1", topic:"1.5 Festivals", q:"Compare the Roman festivals of Lupercalia and Saturnalia — what happened at each and what was their purpose?", a:"Core Roman festivals in 1.5.", points:[
+    "Lupercalia (15 Feb): Fertility & purification festival linked to the Lupercal cave (Romulus & Remus). Priests (Luperci) sacrificed goats and a dog, smeared two youths' foreheads with blood then wiped it with milk-soaked wool, and ran round the Palatine Hill striking women with goatskin thongs (februa) to promote fertility.",
+    "Saturnalia (17–23 Dec): Midwinter festival for Saturn celebrating the Golden Age. Public sacrifice at Temple of Saturn, cry of 'Io Saturnalia!', role reversal (masters served slaves), gambling permitted, wearing the pilleus (freedman's cap), gift-giving (wax candles/clay figurines)."
+  ], terms:"Lupercalia, Luperci, februa, Saturnalia, pilleus, Golden Age" },
+
+  { id:"p1-15", paper:"p1", topic:"1.6 Myth & Symbols of Power", q:"What do the Parthenon Metopes (Centauromachy) and the Bassae Frieze (Amazonomachy) symbolise politically?", a:"Prescribed visual sources for 1.6.", points:[
+    "Both use mythological battles to represent Greek civilisation defeating 'barbarian' chaos (especially celebrating Greece's victory over the Persians in the 5th century BC).",
+    "Parthenon South Metopes: Lapiths fighting drunken Centaurs (control, rationality, civilisation vs wild animalistic excess).",
+    "Bassae Frieze (Temple of Apollo Epikourios): Greeks (including Heracles) fighting Amazons (and Centaurs) — dynamic, emotional, dramatic drapery showing Greek triumph over eastern/foreign invaders."
+  ], terms:"Centauromachy, Lapiths, Amazonomachy, Parthenon metopes, Bassae Frieze" },
+
+  { id:"p1-16", paper:"p1", topic:"1.6 Myth & Symbols of Power", q:"How does the Statue of Augustus of Prima Porta use myth and religion as political propaganda?", a:"Prescribed visual source for 1.6 (one of the most frequently tested objects!).", points:[
+    "Barefoot: links Augustus to gods and heroes (divine status).",
+    "Cupid riding a dolphin at his right leg: reminds viewers that Augustus (via Julius Caesar's Julian clan) descends from Venus, goddess of love and mother of Aeneas.",
+    "Breastplate (cuirass): central scene shows a Parthian returning the lost Roman legionary standards (diplomatic victory framed as triumph), surrounded by sky/earth gods (Caelus, Tellus, Sol, Apollo, Diana) — implying Augustus brings cosmic peace (Pax Romana).",
+    "Youthful, idealised Classical Greek pose (modelled on Polykleitos' Doryphoros) + right arm raised in adlocutio (commanding leader)."
+  ], terms:"Augustus of Prima Porta, Cupid & dolphin, Parthian standards, Pax Romana, adlocutio" },
+
+  { id:"p1-17", paper:"p1", topic:"1.6 Myth & Symbols of Power", q:"What is shown on the Ara Pacis (Altar of Peace) in Rome, and what message was Augustus sending?", a:"Prescribed visual source for 1.6.", points:[
+    "Commissioned by the Senate in 13 BC (dedicated 9 BC) to celebrate Augustus' safe return from Spain and Gaul and the Pax Augusta.",
+    "Mythological panels: Aeneas sacrificing a sow (linking Augustus' piety / pietas to Rome's Trojan founder) and Romulus & Remus with the she-wolf; Tellus / Pax panel showing a mother goddess with two babies, livestock, fruit, and breezes (fertility & prosperity under Augustus).",
+    "Procession friezes (North/South): Augustus, priests, senators, and crucially imperial family members including children — promoting traditional Roman family values and hinting at dynastic succession."
+  ], terms:"Ara Pacis, Pax Augusta, pietas, Tellus panel, Aeneas" },
+
+  { id:"p1-18", paper:"p1", topic:"1.7 Death & Burial", q:"What were the three main stages of a traditional Ancient Greek (Athenian) funeral?", a:"Core 1.7 recall.", points:[
+    "1. Prothesis (laying out): female relatives washed, anointed, and dressed the body, placed a coin (obol) in the mouth for Charon, and mourned loudly (women tearing hair/cheeks — restricted by Solon's laws).",
+    "2. Ekphora (funeral procession): carried out before dawn on a bier/cart to the cemetery outside the city walls (Kerameikos) to avoid religious pollution (miasma).",
+    "3. Burial / Cremation & Perideipnon: buried or cremated with grave goods (e.g. white-ground lekythoi oil flasks), marked with a grave stele, followed by a funeral feast (perideipnon) and visits on the 3rd, 9th, and 30th days."
+  ], terms:"prothesis, ekphora, miasma, obol, lekythos, stele, perideipnon" },
+
+  { id:"p1-19", paper:"p1", topic:"1.7 Death & Burial", q:"How did an elite Roman funeral differ from a Greek funeral, and what were imagines?", a:"High-yield 1.7 comparison.", points:[
+    "Elite Roman funerals were huge public political spectacles held in daylight through the Forum — whereas Athenian funerals were held before dawn and restricted by law to curb aristocratic showiness.",
+    "Procession (pompa) featured hired musicians, professional wailing women (praeficae), and actors wearing wax ancestor masks (imagines) dressed in the ancestors' official robes.",
+    "A relative gave a public eulogy (laudatio) from the Rostra in the Forum praising both the dead person and the family's ancestors.",
+    "Burial/cremation still took place outside the city boundary (pomerium), followed by the cena novendialis feast on the 9th day."
+  ], terms:"pompa, imagines, laudatio, Rostra, pomerium, cena novendialis" },
+
+  { id:"p1-20", paper:"p1", topic:"1.7 Death & Burial", q:"Compare how Greeks and Romans honoured the dead in annual festivals (Genesias/Anthesteria vs Parentalia/Lemuria).", a:"Core 1.7 comparison.", points:[
+    "Greece — Anthesteria (3 days): celebrated new wine for Dionysus, but on Day 2 (Choes) spirits of the dead roamed the city; doors were smeared with pitch and people chewed buckthorn, ending with 'Out you go, Keres!' Genesia was a civic day of remembrance for ancestors.",
+    "Rome — Parentalia (13–21 Feb): affectionate 9-day family festival visiting tombs outside the city with flowers, wine, milk, and cakes; temples closed and weddings banned.",
+    "Rome — Lemuria (9, 11, 13 May): darker ritual to appease restless/malevolent ghosts (lemures) — the paterfamilias walked barefoot at midnight spitting black beans behind him to drive spirits out."
+  ], terms:"Anthesteria, Genesia, Parentalia, Lemuria, paterfamilias, Manes" },
+
+  { id:"p1-21", paper:"p1", topic:"1.8 The Underworld", q:"Describe the main geographical features and figures of the Greek/Roman Underworld.", a:"Core 1.8 AO1 knowledge.", points:[
+    "Rivers: Styx (river of oaths/hatred), Acheron (woe), Lethe (forgetfulness), Phlegethon (fire), Cocytus (wailing).",
+    "Crossing: Charon the ferryman takes souls across for an obol coin; three-headed guard dog Cerberus stops the dead leaving.",
+    "Judges: Minos, Rhadamanthus, and Aeacus.",
+    "Regions: Asphodel Meadows (ordinary souls), Elysium / Elysian Fields (heroes & the virtuous), Tartarus (deep pit of eternal punishment for the wicked — e.g. Tantalus, Sisyphus, Ixion, Tityos)."
+  ], terms:"Charon, Cerberus, Styx, Elysium, Tartarus, Asphodel" },
+
+  { id:"p1-22", paper:"p1", topic:"1.8 The Underworld", q:"How does Ovid (Metamorphoses Book 10) tell the story of Orpheus and Eurydice?", a:"Prescribed literary source for 1.8.", points:[
+    "Eurydice is bitten by a snake on her wedding day and dies.",
+    "Orpheus descends to the Underworld (katabasis) and plays his lyre so movingly before Pluto (Hades) and Proserpina (Persephone) that even the punished sinners stop (Sisyphus sits on his rock, Tantalus stops reaching, Furies weep).",
+    "Condition: Orpheus may lead Eurydice back, but must not look back until they exit the Underworld.",
+    "Right at the threshold, anxious/loving, Orpheus looks back — Eurydice slips away with a faint 'farewell' (she does not blame him, only his love)."
+  ], terms:"Ovid Metamorphoses 10, katabasis, Orpheus, Eurydice, Pluto & Proserpina" },
+
+  { id:"p1-23", paper:"p1", topic:"1.1–1.8 Comparison", q:"What is the single biggest overall difference between Greek and Roman religion?", a:"Great framing point for 15-mark Paper 1 essays.", points:[
+    "Both were polytheistic, ritual-focused ('orthopraxy' — doing the ritual right mattered more than inner belief), and built around do ut des ('I give so that you might give').",
+    "Rome was even more closely tied to the state, politics, and family ancestors (pietas, Lares & Penates, Vestal Virgins, senators doubling as priests, imperial cult/propaganda like Ara Pacis).",
+    "Greek religion centred heavily on the polis (city-state), local hero cults, panhellenic sanctuaries (Olympia, Delphi), and storytelling through myth, drama, and sculpture."
+  ], terms:"orthopraxy, do ut des, pietas, polis, Lares & Penates" },
+
+  { id:"p1-24", paper:"p1", topic:"1.3–1.6 Sources", q:"Give 3 things the Parthenon's sculptures show and how each boosted Athenian pride.", a:"Handy multi-topic source recap.", points:[
+    "East Pediment: Birth of Athena from Zeus' head (honours Athens' patron goddess).",
+    "West Pediment: Contest of Athena and Poseidon for Attica (shows Athens was so prized that two major gods fought over it).",
+    "South Metopes: Centauromachy (Lapiths vs Centaurs — Greek reason/civilisation defeating barbarian chaos/Persia).",
+    "Ionic Frieze: Panathenaic Procession (unusually shows mortal Athenian citizens alongside Olympian gods — bold civic pride in Athenian democracy)."
+  ], terms:"Parthenon, pediments, metopes, Ionic frieze, Phidias" },
+
+  // PAPER 2: WAR & WARFARE (24 cards across Culture + Literature)
+  { id:"p2-1", paper:"p2", topic:"Culture: Sparta", q:"What were the agoge, syssitia, and krypteia, and how did they make Sparta a warrior society?", a:"Core Spartan military culture.", points:[
+    "Agoge: state-run military education for Spartan boys from age 7–30 — tough physical training, meagre rations (encouraged stealth/stealing, punished if caught), obedience, endurance.",
+    "Syssitia: communal military dining messes (~15 men) where Spartiates ate together daily, building intense unit loyalty and comradeship; failure to contribute food meant losing full citizen status (homoioi).",
+    "Krypteia: secret 'rite of passage' where elite young Spartiates hid by day and hunted/killed helots by night — kept the enslaved helot majority terrified and prevented revolt."
+  ], terms:"agoge, syssitia, krypteia, homoioi, helots, perioikoi" },
+
+  { id:"p2-2", paper:"p2", topic:"Culture: Sparta", q:"Describe a Spartan hoplite's equipment and how the phalanx formation worked.", a:"Core Spartan/Greek warfare knowledge (linked to the British Museum Spartan Bronze Warrior statuette).", points:[
+    "Equipment: heavy bronze-faced wooden shield (aspis/hoplon, ~1m wide, painted with a lambda 'Λ' for Lakedaimon), 2–3m thrusting spear (dory), short iron sword (xiphos), Corinthian bronze helmet, bronze cuirass/greaves, and iconic crimson cloak (to intimidate enemies and hide blood).",
+    "Phalanx: tight rectangular wall of overlapping shields (each man protected the left side of the man next to him) usually 8 ranks deep, pushing forward in unison (othismos).",
+    "Strength: almost unstoppable head-on on flat ground; Weakness: vulnerable on flanks/rear and on rough terrain."
+  ], terms:"hoplite, aspis, dory, xiphos, phalanx, Corinthian helmet" },
+
+  { id:"p2-3", paper:"p2", topic:"Culture: Sparta", q:"Why is the Battle of Thermopylae (480 BC) famous, and what tactics did Leonidas use?", a:"Prescribed Greek battle case study.", points:[
+    "King Leonidas led 300 Spartiates plus ~6,000–7,000 Greek allies against Xerxes' massive Persian invasion force.",
+    "Tactics: held the narrow coastal pass ('Hot Gates'), neutralising Persia's huge numerical advantage and cavalry; used feigned retreats to draw Persians in, then wheeled around to slaughter them.",
+    "Turned when local traitor Ephialtes showed the Persians a mountain path (Anopaea) to surround the Greeks; Leonidas sent most allies away and fought to the death with the 300 Spartans, Thespians, and Thebans.",
+    "Legacy: delayed Persia, proved Persians could be beaten by hoplites, and became the ultimate symbol of Spartan obedience and courage (Simonides' epitaph)."
+  ], terms:"Thermopylae, Leonidas, Xerxes, Ephialtes, Persian Immortals, Herodotus" },
+
+  { id:"p2-4", paper:"p2", topic:"Culture: Athens", q:"How did Athenian democracy shape the Athenian military, and what was the role of the thetes?", a:"Core Athens at war topic.", points:[
+    "Military decisions (declaring war, funding fleets) were voted on by male citizens in the Assembly (Ekklesia); 10 elected generals (strategoi) commanded the forces (could be prosecuted or ostracised if they failed).",
+    "Citizens served according to wealth class: hippeis (cavalry), zeugitai (hoplites who bought their own armour), and thetes (poorest citizens) who rowed the triremes.",
+    "Because Athens' empire and survival depended on the navy, the thetes gained huge political importance and democratic power."
+  ], terms:"Ekklesia, strategoi, thetes, zeugitai, Delian League" },
+
+  { id:"p2-5", paper:"p2", topic:"Culture: Athens", q:"Describe the Athenian trireme and the two main naval tactics (diekplous and periplous). What does the Lenormant Relief show?", a:"Prescribed visual source: Lenormant Trireme Relief (Acropolis Museum).", points:[
+    "Trireme: fast, sleek wooden warship (~37m long) powered by 170 rowers in 3 stacked tiers (thranitai, zygitai, thalamitai) + ~30 officers/marines/archers, fitted with a bronze-sheathed ram (embolon) at the waterline.",
+    "Diekplous ('sailing through'): rowing fast through gaps in the enemy line, shearing off enemy oars, then turning to ram their helpless side/stern.",
+    "Periplous ('sailing around'): outflanking the enemy line to attack from the side or rear.",
+    "Lenormant Relief (c. 410 BC): shows the 3 tiers of oars and upper rowers leaning in unison, giving crucial archaeological proof of how rowers were seated."
+  ], terms:"trireme, embolon, diekplous, periplous, Lenormant Relief" },
+
+  { id:"p2-6", paper:"p2", topic:"Culture: Athens", q:"How did Athens win the Battle of Salamis (480 BC), and how did Athenian art (like the Temple of Athena Nike) celebrate victory?", a:"Prescribed battle & visual source.", points:[
+    "Themistocles evacuated Athens and lured Xerxes' larger Persian fleet into the narrow straits of Salamis (using a deceptive message via his slave Sicinnus).",
+    "In the cramped waters, Persian ships jammed together and couldn't manoeuvre; nimble Greek triremes rammed and sank them while Xerxes watched from a hilltop throne.",
+    "Temple of Athena Nike (on the Acropolis) features friezes showing Greeks fighting Persians (and fellow Greeks) — celebrating Athenian military glory and Athena as bringer of victory."
+  ], terms:"Battle of Salamis, Themistocles, Xerxes, Temple of Athena Nike" },
+
+  { id:"p2-7", paper:"p2", topic:"Culture: Roman Military", q:"Break down the structure of an Imperial Roman legion and explain the difference between legionaries and auxiliaries.", a:"Core Roman military AO1 knowledge.", points:[
+    "Contubernium (8 men sharing a tent/mule) → Century (80 men led by a Centurion) → Cohort (6 centuries = 480 men; First Cohort was double-strength ~800) → Legion (10 cohorts = ~5,000–5,500 men, commanded by a Legatus).",
+    "Legionaries: Roman citizens, heavy infantry, signed up for ~25 years, well-paid, received land/cash grant on retirement.",
+    "Auxiliaries: non-citizens from conquered provinces, provided specialist skills (cavalry, archers, slingers), lower pay, but earned Roman citizenship for themselves and their families after 25 years."
+  ], terms:"contubernium, century, cohort, legion, centurion, legatus, auxiliaries, aquila" },
+
+  { id:"p2-8", paper:"p2", topic:"Culture: Roman Military", q:"List a Roman legionary's main equipment and explain why the pilum and gladius worked so well together.", a:"Core Roman army equipment (verified against Trajan's Column & Adamklissi).", points:[
+    "Armour: segmented iron plate (lorica segmentata) or chainmail (lorica hamata), bronze/iron helmet (galea) with neck/cheek guards, large curved rectangular shield (scutum) with central metal boss (umbo).",
+    "Pilum (heavy throwing javelin): thrown at ~20–30m before impact; its long thin iron shank bent or lodged deep in enemy shields, making them too heavy to hold and forcing enemies to drop them.",
+    "Gladius (short stabbing sword): used at close quarters behind the scutum wall — quick thrusts to the torso were deadly and needed little swinging room. Also carried a dagger (pugio)."
+  ], terms:"lorica segmentata, galea, scutum, pilum, gladius, pugio" },
+
+  { id:"p2-9", paper:"p2", topic:"Culture: Roman Military", q:"How did the Roman army maintain discipline, training, and morale — and what does Housesteads fort show?", a:"Prescribed archaeological site: Housesteads (Vercovicium) on Hadrian's Wall.", points:[
+    "Training: marched ~20 Roman miles in 5 hours in full pack, trained with double-weight wooden weapons, built a fortified camp every night on campaign.",
+    "Discipline: harsh punishments (flogging, reduced rations of barley, decimation — executing 1 in 10 men for mutiny/cowardice), balanced by rewards (medals/phalerae, crowns like corona civica, pay, booty, citizenship).",
+    "Housesteads Fort: playing-card shape with 4 gates, central headquarters (principia), commander's house (praetorium), granaries (horrea), hospital (valetudinarium), barracks, and communal latrines — shows Roman standardisation, engineering, and frontier garrison life."
+  ], terms:"decimation, Housesteads, principia, praetorium, horrea, valetudinarium" },
+
+  { id:"p2-10", paper:"p2", topic:"Culture: Roman Military", q:"Describe Roman battlefield tactics and siege warfare (testudo, wedge, artillery).", a:"Core Roman tactics.", points:[
+    "Testudo ('tortoise'): soldiers locked shields overhead and at the front/sides to form an armoured roof against arrows/missiles when approaching walls.",
+    "Wedge (cuneus): triangular formation to punch through enemy lines; Orb (orbis): defensive circle if surrounded.",
+    "Siege engines: ballista (giant torsion crossbow firing bolts), onager (catapult throwing stones), aries (battering ram), siege towers and ramps."
+  ], terms:"testudo, wedge, ballista, onager, aries" },
+
+  { id:"p2-11", paper:"p2", topic:"Culture: Romans at War", q:"What happened at the Battle of Actium (31 BC), and how did Octavian use propaganda afterwards?", a:"Prescribed Roman battle & visual sources (Actium relief / coins).", points:[
+    "Civil war naval battle off western Greece: Octavian & his admiral Marcus Agrippa vs Mark Antony & Cleopatra.",
+    "Agrippa blockaded Antony's fleet, cutting off supplies and weakening his crews with malaria/hunger; Octavian's smaller, faster ships (liburnians) outmanoeuvred Antony's huge heavy ships and used fire missiles.",
+    "Cleopatra broke through and fled to Egypt with the war chest; Antony followed, leaving his fleet and army to surrender.",
+    "Propaganda: Octavian framed a Roman civil war as a patriotic victory over a 'foreign Egyptian queen' (Cleopatra), issuing coins ('AEGYPTO CAPTA' with a crocodile) and building monuments like the Actium relief (showing a Roman bireme with crocodile emblem) and Nicopolis."
+  ], terms:"Battle of Actium, Octavian, Agrippa, Antony & Cleopatra, liburnians, AEGYPTO CAPTA" },
+
+  { id:"p2-12", paper:"p2", topic:"Culture: Romans at War", q:"What do Trajan's Column, the Tropaeum Traiani (Adamklissi), and the Arch of Trajan (Benevento) tell us about Trajan's Dacian Wars?", a:"Prescribed Imperial Roman visual sources (AD 101–102 & 105–106).", points:[
+    "Trajan's Column (Rome): 200m spiral frieze showing 2,600+ figures — emphasises Roman engineering (building bridges/forts), disciplined tactics (testudo), Trajan's calm leadership (adlocutio), and Dacian king Decebalus' suicide. Propaganda: almost no dead Romans shown!",
+    "Tropaeum Traiani (Adamklissi, Romania): rougher, provincial military carving on the actual frontier — shows brutal close-quarters combat, Roman soldiers wearing reinforced helmets and scale/chain armour against the deadly curved Dacian falx sword (more realistic than the Column!).",
+    "Arch of Trajan (Benevento): celebrates Trajan as both victorious conqueror and generous, dutiful emperor bringing peace and prosperity."
+  ], terms:"Trajan's Column, Decebalus, Adamklissi, falx, Arch of Trajan at Benevento" },
+
+  { id:"p2-13", paper:"p2", topic:"Literature: Homer's Iliad", q:"What happens in Iliad Book 5 (Diomedes' aristeia), and what does it show about Homeric warfare and the gods?", a:"Prescribed text: Homer, Iliad Book 5.", points:[
+    "Athena fills Diomedes with blazing strength (aristeia — a hero's moment of peak glory) and clears the mist from his eyes so he can tell gods from mortals.",
+    "Diomedes kills Pandarus, crushes Aeneas' hip with a boulder, and actually wounds Aphrodite (who tries to rescue Aeneas) and later wounds Ares, god of war, with Athena's help!",
+    "Shows both the thrilling glory (kleos) of individual heroism and how directly, partisanly — and sometimes pettily — the gods intervene in human war."
+  ], terms:"aristeia, kleos, Diomedes, Athena, Aphrodite, Ares" },
+
+  { id:"p2-14", paper:"p2", topic:"Literature: Homer's Iliad", q:"Why is the meeting of Glaucus and Diomedes in Iliad Book 6 so important?", a:"Prescribed text: Homer, Iliad Book 6.", points:[
+    "Facing each other in the middle of battle, Greek Diomedes and Trojan ally Glaucus discover their grandfathers (Oeneus and Bellerophon) were guest-friends (xenia).",
+    "They refuse to fight each other, clasp hands, and swap armour to honour ancestral xenia (Zeus takes away Glaucus' wits so he trades gold armour worth 100 oxen for Diomedes' bronze armour worth 9!).",
+    "Shows that even in brutal war, sacred codes of honour and hospitality (xenia) could override enmity — plus a touch of Homeric dark humour."
+  ], terms:"xenia, Glaucus, Diomedes, Iliad Book 6" },
+
+  { id:"p2-15", paper:"p2", topic:"Literature: Homer's Iliad", q:"How does Homer create pathos (pity/emotion) in Hector's meeting with Andromache and Astyanax in Iliad Book 6?", a:"One of the most frequently tested literary scenes in J199/23!", points:[
+    "Andromache begs Hector not to return to battle, reminding him Achilles already killed her father and 7 brothers — 'Hector, you are my father, my noble mother, my brother, and my husband.'",
+    "Tender human moment: baby Astyanax cries in fear at Hector's gleaming bronze helmet plume; Hector and Andromache laugh, and Hector removes his helmet to hold his son and pray he'll be an even greater warrior.",
+    "Tragic duty: Hector refuses to stay behind because of shame (aidos) before the Trojans and his desire for glory (kleos), even though he knows Troy will fall and Andromache will be enslaved."
+  ], terms:"Hector, Andromache, Astyanax, pathos, aidos, kleos" },
+
+  { id:"p2-16", paper:"p2", topic:"Literature: Homer's Iliad", q:"Describe the death of Hector in Iliad Book 22 — how does Homer contrast Achilles and Hector?", a:"Prescribed text: Homer, Iliad Book 22.", points:[
+    "Hector waits outside the walls despite Priam and Hecuba's pleas, then panics and runs 3 times round Troy chased by Achilles (like a hawk chasing a dove).",
+    "Zeus weighs their fates on golden scales; Hector's sinks. Athena tricks Hector by disguising herself as his brother Deiphobus so he turns to fight.",
+    "Achilles refuses Hector's plea for a proper burial ('lions do not make pacts with men'), stabs him through the throat (spotting the gap in his own old armour that Hector took from Patroclus), and brutally drags his corpse behind his chariot as Andromache faints on the walls."
+  ], terms:"Iliad Book 22, golden scales, Deiphobus, Achilles, desecration of corpse" },
+
+  { id:"p2-17", paper:"p2", topic:"Literature: Homer's Iliad", q:"How does Iliad Book 24 (Priam ransoming Hector's body) show a different side of war and of Achilles?", a:"Prescribed text: Homer, Iliad Book 24.", points:[
+    "Guided by Hermes, elderly King Priam slips into the Greek camp at night, kneels, and kisses the hands of the man who killed his sons, asking Achilles to 'remember your own father' (Peleus).",
+    "Both men weep together — Priam for Hector, Achilles for Peleus and Patroclus — showing shared human suffering that crosses enemy lines.",
+    "Achilles washes and returns Hector's body, shares a meal with Priam, and grants a 12-day truce for Hector's funeral — restoring Achilles' humanity and ending the epic on grief, not triumph."
+  ], terms:"Iliad Book 24, Priam, Peleus, supplication, shared grief" },
+
+  { id:"p2-18", paper:"p2", topic:"Literature: Tyrtaeus", q:"What is Tyrtaeus' main message in 'The Fallen Warrior' (Fragment 10), and what poetic techniques does he use?", a:"Prescribed text: Tyrtaeus Fragment 10 (Spartan elegiac poetry, 7th c. BC).", points:[
+    "Core message: it is noble and glorious for a young man to die in the front line fighting for his homeland; fleeing makes a man a hated, impoverished beggar who shames his entire family.",
+    "Graphic contrast: uses shocking, visceral imagery of an old man's naked body lying in the dust holding his bloody genitals if young men run away — shaming young Spartans into standing firm.",
+    "Direct exhortation: urges hoplites to bite their lips, plant both feet firmly on the ground, and fight shoulder-to-shoulder for the polis — pure Spartan military propaganda."
+  ], terms:"Tyrtaeus, Fragment 10, polis, front line, shame culture" },
+
+  { id:"p2-19", paper:"p2", topic:"Literature: Horace", q:"What does Horace argue in Odes 3.2 ('Dulce et decorum est pro patria mori')?", a:"Prescribed text: Horace, Odes 3.2 (Augustan Rome).", points:[
+    "Urges Roman youths to embrace tough military life, poverty, and danger fighting Rome's enemies (especially the fierce Parthians) so foreign wives and princesses tremble at the sight of a Roman soldier.",
+    "Famous line: 'Dulce et decorum est pro patria mori' ('It is sweet and fitting to die for one's country') — adding that Death catches up with the coward who runs anyway.",
+    "Praises true virtue (virtus) that doesn't depend on popular votes, plus loyalty and keeping sacred secrets — supporting Emperor Augustus' push to revive traditional Roman toughness."
+  ], terms:"Horace Odes 3.2, Dulce et decorum est, virtus, Parthians, Augustus" },
+
+  { id:"p2-20", paper:"p2", topic:"Literature: Virgil's Aeneid 2", q:"How does Troy fall in Virgil's Aeneid Book 2? Name the key moments of deception and warning.", a:"Prescribed text: Virgil, Aeneid Book 2.", points:[
+    "The Wooden Horse: Greeks pretend to sail away, leaving a huge horse filled with armed men.",
+    "Laocoon (Trojan priest) warns 'I fear the Greeks, even when they bring gifts' and hurls a spear into the horse's side — but two giant sea-serpents kill him and his sons, convincing the Trojans the horse is sacred to Minerva.",
+    "Sinon (Greek spy) tells a convincing sob story that the Greeks left the horse as an offering; Trojans breach their own walls to drag it in, ignoring Cassandra's prophecies.",
+    "At night, the Greeks climb out, open the gates, and Hector's bloodied ghost warns Aeneas in a dream to flee and save Troy's household gods (Penates)."
+  ], terms:"Aeneid Book 2, Laocoon, Sinon, Wooden Horse, Penates" },
+
+  { id:"p2-21", paper:"p2", topic:"Literature: Virgil's Aeneid 2", q:"Why is the death of King Priam in Aeneid Book 2 so shocking to a Roman audience?", a:"Prescribed text: Virgil, Aeneid Book 2.", points:[
+    "Elderly, trembling Priam straps on useless armour to defend his palace; Hecuba pulls him to the sacred household altar for sanctuary.",
+    "Pyrrhus (Neoptolemus, son of Achilles) kills Priam's son Polites right in front of his parents.",
+    "When Priam throws a feeble spear and rebukes Pyrrhus for being worse than Achilles, Pyrrhus drags the old king through his own son's blood and slaughters him at the altar — ultimate impiety (sacrilege).",
+    "Virgil ends with the haunting image of Priam's huge, headless, nameless corpse lying on the shore — capturing the total horror and waste of war."
+  ], terms:"Priam, Pyrrhus, Polites, sacrilege, impiety, Aeneid Book 2" },
+
+  { id:"p2-22", paper:"p2", topic:"Literature: Virgil's Aeneid 2", q:"How does Aeneas show pietas (duty) — and human emotion — during his escape from burning Troy?", a:"Prescribed text: Virgil, Aeneid Book 2.", points:[
+    "At first, Aeneas is gripped by furor (mad battle rage), wanting to die fighting — until Venus reveals the gods themselves are tearing Troy down and tells him to save his family.",
+    "Iconic image of pietas: Aeneas carries his elderly father Anchises on his shoulders (holding the household gods/Penates) and leads his little son Ascanius/Iulus by the hand.",
+    "Tragic personal cost: his wife Creusa gets lost behind them; Aeneas risks his life running back through burning Troy calling her name, only to meet her ghost, who tells him his destiny lies in Italy."
+  ], terms:"pietas, furor, Anchises, Ascanius, Creusa, Venus" },
+
+  { id:"p2-23", paper:"p2", topic:"Literature Comparison", q:"Compare how Tyrtaeus & Horace portray war vs how Homer & Virgil portray war.", a:"Essential 15-mark essay comparison for Paper 2!", points:[
+    "Tyrtaeus (Fragment 10) & Horace (Odes 3.2): largely pro-war, patriotic, didactic — glorify dying for the state, shame cowardice, and aim to motivate young soldiers.",
+    "Homer (Iliad) & Virgil (Aeneid 2): far more balanced and tragic — they show courage and glory (Diomedes' aristeia, Hector's bravery, Aeneas' pietas), BUT dwell deeply on grief, civilian suffering, brutality, and loss (Andromache, Priam's death, Creusa's loss, Achilles' rage).",
+    "Nuance for top marks: even Tyrtaeus uses horrifying imagery (the dead old man) and Homer still celebrates kleos — never reduce any author to 100% one-sided!"
+  ], terms:"kleos, pathos, patriotism, tragedy of war, AO2 evaluation" },
+
+  { id:"p2-24", paper:"p2", topic:"Culture Comparison", q:"What were the main similarities and differences between the Spartan hoplite army and the Imperial Roman legion?", a:"Classic Paper 2 Culture 15-mark comparison.", points:[
+    "Similarities: intense lifelong/long-term professional training, strict discipline, emphasis on unit cohesion over solo heroics, standardised equipment, and state prestige.",
+    "Differences: Sparta relied on an elite citizen minority (Spartiates, supported by enslaved helots) fighting in a rigid phalanx that struggled on rough terrain; Rome built a massive multi-ethnic professional army (citizen legions + specialist auxiliaries) with flexible cohorts, superior engineering (forts, roads, bridges), and siege artillery.",
+    "Result: Sparta excelled in set-piece hoplite battles (like Thermopylae) but struggled to sustain manpower; Rome conquered and held a vast empire."
+  ], terms:"phalanx vs cohorts, manpower, engineering, auxiliaries, flexibility" }
+];
+
+const MCQ_QUESTIONS = [
+  // Paper 1 (12)
+  { paper:"p1", topic:"1.1 The Gods", q:"Which Roman god is the equivalent of Greek Demeter, and what is her main symbol?", opts:["Juno — peacock","Ceres — sheaf of wheat","Minerva — owl","Vesta — sacred flame"], ans:1, exp:"Demeter = Roman Ceres, goddess of agriculture and the harvest, symbolised by wheat/corn and a torch." },
+  { paper:"p1", topic:"1.2 Heracles", q:"Where are the famous 12 Labours of Heracles metopes located?", opts:["The Parthenon in Athens","The Temple of Zeus at Olympia","The Temple of Apollo at Bassae","The Pantheon in Rome"], ans:1, exp:"The 12 Labours of Heracles appear on the 12 metopes (6 east, 6 west) of the Temple of Zeus at Olympia." },
+  { paper:"p1", topic:"1.2 Heracles", q:"In Ovid's Metamorphoses Book 9, how is Hercules fatally poisoned?", opts:["Bitten by the Nemean Lion","Drinks poisoned wine from Eurystheus","Wears a tunic soaked in the centaur Nessus' Hydra-poisoned blood","Struck by Apollo's plague arrows"], ans:2, exp:"Deianira, tricked by Nessus into thinking his blood was a love charm, sends Hercules the poisoned tunic." },
+  { paper:"p1", topic:"1.3 Temples", q:"Which feature distinguishes the Roman Temple of Portunus from the Greek Parthenon?", opts:["It has steps running all the way round","It sits on a high podium with steps only at the front and engaged side columns","It has a giant concrete dome with an oculus","It uses the Doric order"], ans:1, exp:"The Temple of Portunus is pseudoperipteral (engaged Ionic columns along the cella) on a high podium with a single frontal staircase." },
+  { paper:"p1", topic:"1.3 Temples", q:"In Roman religion, what was the specific job of a haruspex?", opts:["Reading omens from the flight of birds","Guarding the sacred flame of Rome","Inspecting the entrails (especially the liver) of a sacrificed animal","Leading the Saturnalia feast"], ans:2, exp:"The haruspex examined the sacrificed animal's entrails (liver) to check for blemishes and divine approval; the augur read bird omens." },
+  { paper:"p1", topic:"1.4 Foundation", q:"According to Livy, why was Remus killed during the founding of Rome?", opts:["He refused to sacrifice to Mars","He mocked Romulus by jumping over his newly built city walls","He tried to surrender Rome to the Sabines","He lost a chariot race to Romulus"], ans:1, exp:"After disputing the auspices (6 vs 12 vultures), Remus leapt mockingly over Romulus' low wall and was struck down." },
+  { paper:"p1", topic:"1.5 Festivals", q:"What sacred gift was carried in the Great Panathenaia procession to Athena?", opts:["A golden olive branch","A newly woven peplos robe","A bronze shield","A silver amphora"], ans:1, exp:"Athenian women wove a saffron/purple peplos robe presented to the ancient wooden statue (xoanon) of Athena Polias." },
+  { paper:"p1", topic:"1.5 Festivals", q:"Which Roman festival involved masters serving slaves and wearing the freedman's cap (pilleus)?", opts:["Lupercalia","Parentalia","Saturnalia","Lemuria"], ans:2, exp:"Saturnalia (December) celebrated the Golden Age of Saturn with temporary role-reversal, feasting, and gift-giving." },
+  { paper:"p1", topic:"1.6 Power", q:"What is the main symbolic meaning of Cupid riding a dolphin beside the Augustus of Prima Porta?", opts:["Augustus was a skilled sailor","Augustus claimed divine descent from Venus (via Aeneas and the Julian clan)","Augustus conquered Greece","Augustus was the god Poseidon"], ans:1, exp:"Cupid is Venus' son and the dolphin recalls Venus' birth from the sea — linking Augustus to divine ancestry via Aeneas." },
+  { paper:"p1", topic:"1.6 Power", q:"What mythological battle is carved on the South Metopes of the Parthenon?", opts:["Trojan War","Centauromachy (Lapiths vs Centaurs)","Labours of Heracles","Battle of Actium"], ans:1, exp:"The Parthenon South Metopes depict the Centauromachy, symbolising Greek civilisation triumphing over barbarian chaos." },
+  { paper:"p1", topic:"1.7 Death", q:"In an Ancient Greek funeral, what was the 'prothesis'?", opts:["The funeral feast after burial","The laying out and mourning of the body at home","The pre-dawn procession to the cemetery","The coin placed in the mouth for Charon"], ans:1, exp:"Prothesis = laying out/mourning at home; ekphora = procession to the cemetery; perideipnon = funeral feast." },
+  { paper:"p1", topic:"1.8 Underworld", q:"In Ovid's Metamorphoses Book 10, why does Orpheus lose Eurydice a second time?", opts:["He forgets to pay Charon","His lyre string snaps","He looks back at her just before leaving the Underworld","Pluto changes his mind"], ans:2, exp:"Orpheus breaks the one condition set by Pluto and Proserpina — looking back out of love and anxiety right at the threshold." },
+
+  // Paper 2 (12)
+  { paper:"p2", topic:"Sparta", q:"What were the 'syssitia' in Spartan society?", opts:["Enslaved agricultural workers","Communal military dining clubs that built loyalty among Spartiates","Secret police who hunted helots","Bronze shields painted with a lambda"], ans:1, exp:"Syssitia were communal dining messes (~15 Spartiates) central to Spartan bonding and full citizen status." },
+  { paper:"p2", topic:"Sparta", q:"How did the Persians finally outflank Leonidas at Thermopylae (480 BC)?", opts:["By sailing behind them in triremes","A local traitor (Ephialtes) showed them a mountain path around the pass","By breaking the phalanx with elephants","By starving the Spartans out over 6 months"], ans:1, exp:"Ephialtes guided the Persian Immortals along the Anopaea mountain path to surround the Greek position." },
+  { paper:"p2", topic:"Athens", q:"Which Athenian naval tactic involved rowing through gaps in the enemy line to shear off oars and ram from behind?", opts:["Testudo","Periplous","Diekplous","Othismos"], ans:2, exp:"Diekplous = 'sailing through' to shear oars and wheel round; periplous = 'sailing around' the enemy flank." },
+  { paper:"p2", topic:"Athens", q:"Why is the Lenormant Relief an important archaeological source?", opts:["It shows the Battle of Actium","It depicts the seating and 3-tier oar layout of an Athenian trireme","It lists the names of the 300 Spartans","It shows a Roman siege tower"], ans:1, exp:"Found on the Athenian Acropolis, the Lenormant Relief gives vital visual evidence of how a trireme's three tiers of rowers worked." },
+  { paper:"p2", topic:"Roman Military", q:"How many men were in a standard Imperial Roman century, and who commanded it?", opts:["8 men — Decanus","80 men — Centurion","480 men — Legatus","1,000 men — Tribune"], ans:1, exp:"Despite the name, an Imperial century had 80 fighting men (10 contubernia of 8) led by a Centurion." },
+  { paper:"p2", topic:"Roman Military", q:"What made the Roman pilum (javelin) especially effective right before close combat?", opts:["It exploded on impact","Its thin iron shank bent or stuck in enemy shields, forcing enemies to drop them","It could be fired from a ballista","It returned to the thrower"], ans:1, exp:"A bent or deeply embedded pilum made an enemy's shield unusable, leaving them exposed to the short gladius." },
+  { paper:"p2", topic:"Romans at War", q:"Who actually commanded Octavian's fleet to victory at the Battle of Actium (31 BC)?", opts:["Julius Caesar","Marcus Agrippa","Emperor Trajan","Themistocles"], ans:1, exp:"Marcus Agrippa blockaded Antony and Cleopatra's fleet and directed the tactical victory at Actium." },
+  { paper:"p2", topic:"Romans at War", q:"How does the Tropaeum Traiani at Adamklissi differ from Trajan's Column in Rome?", opts:["It celebrates the Battle of Salamis","It shows grittier, more realistic close-quarters combat against the Dacian falx","It is made entirely of bronze","It only shows naval battles"], ans:1, exp:"Adamklissi's frontier metopes show brutal fighting and reinforced Roman armour against the Dacian falx, whereas Trajan's Column is polished Rome-based propaganda." },
+  { paper:"p2", topic:"Iliad", q:"In Iliad Book 6, why do Diomedes and Glaucus refuse to fight each other?", opts:["Zeus strikes between them with lightning","They realise their grandfathers were guest-friends (xenia)","Hector orders a truce","Glaucus breaks his spear"], ans:1, exp:"They discover ancestral guest-friendship (xenia), clasp hands, and exchange armour (gold for bronze!)." },
+  { paper:"p2", topic:"Iliad", q:"In Iliad Book 24, what finally softens Achilles' heart so he returns Hector's body to Priam?", opts:["Athena threatens him","Priam offers him Helen","Priam asks him to remember his own ageing father, Peleus","Agamemnon orders him to"], ans:2, exp:"Priam's plea to remember Peleus moves Achilles to shared tears, restoring his humanity." },
+  { paper:"p2", topic:"Tyrtaeus & Horace", q:"What does Horace's famous line 'Dulce et decorum est pro patria mori' mean?", opts:["War is the greatest evil known to mortals","It is sweet and fitting to die for one's country","Fortune favours the bold in battle","I fear the Greeks even bearing gifts"], ans:1, exp:"From Odes 3.2, expressing Augustan Roman patriotism and military duty." },
+  { paper:"p2", topic:"Aeneid 2", q:"In Virgil's Aeneid Book 2, how does Aeneas' escape from Troy illustrate Roman pietas?", opts:["He kills Pyrrhus in single combat","He carries his father Anchises (with the Penates) and leads his son Ascanius out of the burning city","He burns the Wooden Horse","He negotiates peace with Odysseus"], ans:1, exp:"Aeneas puts duty to gods, family, and destiny above personal battle-rage (furor) — the defining Roman virtue of pietas." }
+];
+
+const ESSAYS = [
+  // Paper 1 (5)
+  {
+    paper:"p1", marks:"15 Marks", topic:"1.1 & 1.3 Gods & Temples",
+    prompt:"'Greek temples were more impressive as centres of worship than Roman temples.' How far do you agree with this statement?",
+    ao1:[
+      "Greek: Parthenon (Doric/Ionic blend, Phidias' chryselephantine Athena, Panathenaic frieze, open stylobate approach), Temple of Zeus at Olympia (massive Doric scale, Heracles metopes, colossal statue of Zeus).",
+      "Roman: Pantheon (revolutionary concrete dome + oculus, dedicated to all gods, Corinthian porch), Temple of Portunus (high podium, frontal steps, pseudoperipteral, practical urban temple).",
+      "Worship context: both held sacrifices at outdoor altars in front of the temple; Roman temples also doubled as civic/political spaces (Senate meetings, treasuries)."
+    ],
+    forPts:[
+      "Greek temples like the Parthenon & Olympia were sculptural masterpieces with rich mythological storytelling on every side (pediments, metopes, friezes).",
+      "Approachable from 360° (stylobate) and set in dramatic sacred sanctuaries (Acropolis, Olympia) creating awe."
+    ],
+    againstPts:[
+      "The Pantheon's vast interior dome and oculus created an unrivalled indoor spiritual space — far more usable inside than dark Greek cellas.",
+      "Roman high podiums and frontal steps gave temples commanding authority in busy city forums (e.g. Temple of Portunus)."
+    ],
+    tip:"Always compare BOTH Greece and Rome directly in each paragraph (don't write half an essay on Greece and half on Rome without linking them) and finish with a clear verdict."
+  },
+  {
+    paper:"p1", marks:"15 Marks", topic:"1.2 Heracles / Hercules",
+    prompt:"'Heracles/Hercules was admired more for his superhuman strength than for his character.' How far do you agree?",
+    ao1:[
+      "Olympia Metopes: physical feats (Nemean Lion, Cretan Bull, holding up the sky for Atlas, Cerberus).",
+      "Homeric Hymn to Heracles: praises his vast wanderings, endurance, and divine greatness.",
+      "Ovid Metamorphoses 9: wrestles Achelous, defeats Nessus, endures agonising death on Mount Oeta calmly → apotheosis.",
+      "Virgil Aeneid 8: rips mountain top off to strangle Cacus, freeing Evander's people."
+    ],
+    forPts:[
+      "Physical strength is the headline of the 12 Labours and Cacus — brute force solves monsters no mortal could face.",
+      "His character had flaws: violent temper, killing his family in Hera-sent madness, wandering/infidelity (Iole)."
+    ],
+    againstPts:[
+      "Endurance, resilience, and calmness in suffering (Mount Oeta pyre) earned his apotheosis — not muscles alone.",
+      "He used intelligence (cleaning Augean Stables with rivers, tricking Atlas) and acted as a civilising protector (freeing Evander from Cacus, founding the Ara Maxima)."
+    ],
+    tip:"Use BOTH Greek (Olympia metopes / Homeric Hymn) and Roman (Ovid / Virgil) sources to hit top AO1 & AO2 bands."
+  },
+  {
+    paper:"p1", marks:"8 Marks", topic:"1.6 Myth & Symbols of Power",
+    prompt:"Explain how the Statue of Augustus of Prima Porta uses mythological and religious imagery to promote Augustus' power.",
+    ao1:[
+      "Bare feet (heroic/divine status).",
+      "Cupid riding a dolphin (descent from Venus via Aeneas and Julius Caesar).",
+      "Cuirass (breastplate): Parthian returning Roman standards flanked by cosmic deities (Caelus, Tellus, Sol, Apollo, Diana)."
+    ],
+    forPts:[
+      "Point 1 — Divine ancestry: Cupid/dolphin proves Augustus' rule is divinely sanctioned, not just seized by civil war.",
+      "Point 2 — Cosmic peace (Pax Romana): gods on the cuirass frame his diplomatic victory over Parthia as bringing universal harmony.",
+      "Point 3 — Idealised heroic authority: barefoot Classical pose + raised arm (adlocutio) makes him look eternally youthful and god-like."
+    ],
+    againstPts:[
+      "For an 8-marker you don't need a full counter-argument — aim for 3–4 crisp Point → Source Detail → Meaning/Impact paragraphs!"
+    ],
+    tip:"On 8-mark visual source questions, never just describe what you see ('there is a baby on a dolphin') — always explain WHY it is there and what message it sent to Roman viewers."
+  },
+  {
+    paper:"p1", marks:"15 Marks", topic:"1.5 Festivals",
+    prompt:"'Ancient festivals were more about entertainment and community fun than genuine religious devotion.' How far do you agree?",
+    ao1:[
+      "Greece: Great Panathenaia (procession, peplos, hecatomb feast, athletics/music), City Dionysia (tragedies/comedies, Delian League tribute, sacrifices).",
+      "Rome: Saturnalia (feasting, gambling, masters serving slaves, gifts), Lupercalia (purification/fertility run, goat/dog sacrifice)."
+    ],
+    forPts:[
+      "Huge entertainment elements: theatre competitions at City Dionysia, athletic/chariot games at Panathenaia, drinking/gambling/role reversal at Saturnalia.",
+      "Strong civic/political display: showing off Athenian wealth/tribute and bonding the whole community."
+    ],
+    againstPts:[
+      "Every festival centred on sacred ritual: sacrifices (hecatomb), presenting the peplos to Athena Polias, carrying Dionysus' statue, purification rituals at Lupercalia.",
+      "In the ancient world, joy, theatre, athletics, and feasting WERE ways of honouring the gods — fun and devotion weren't separate."
+    ],
+    tip:"That last point ('entertainment and worship weren't separate in ancient religion') is a classic Grade 8/9 evaluation insight!"
+  },
+  {
+    paper:"p1", marks:"15 Marks", topic:"1.7 Death & Burial",
+    prompt:"'Roman funeral customs were designed more to impress the living than to care for the dead.' How far do you agree? Refer to both Greece and Rome.",
+    ao1:[
+      "Rome: daytime public pompa through the Forum, actors in wax imagines, laudatio from the Rostra, grand roadside tombs; Parentalia & Lemuria.",
+      "Greece: quiet pre-dawn ekphora, Solon's laws limiting ostentatious mourning, white-ground lekythoi, obol for Charon, family visits on days 3/9/30."
+    ],
+    forPts:[
+      "Elite Roman funerals openly boosted family political prestige (imagines paraded famous ancestors; laudatio promoted the clan in the Forum).",
+      "Roadside tombs outside the pomerium advertised wealth and status to every traveller."
+    ],
+    againstPts:[
+      "Romans genuinely feared angry spirits (Lemuria) and showed deep family affection (Parentalia offerings, epitaphs, careful burial outside the pomerium).",
+      "Compared with Athens (which restricted public show), Rome combined family pride WITH sincere duty (pietas) to the dead."
+    ],
+    tip:"Notice the wording: 'Refer to both Greece and Rome.' Mentioning Greek restraint (pre-dawn ekphora, Solon's laws) makes your judgement on Rome much sharper."
+  },
+
+  // Paper 2 (5)
+  {
+    paper:"p2", marks:"15 Marks", topic:"Culture: Sparta & Athens",
+    prompt:"'Sparta's military success was due entirely to the agoge.' How far do you agree with this statement?",
+    ao1:[
+      "Agoge: training from age 7, toughness, obedience, stealth.",
+      "Other Spartan factors: syssitia (unit bonding), helot labour (freed Spartiates to train full-time), hoplite equipment & phalanx drill, strong leadership (Leonidas at Thermopylae).",
+      "Limitations: shrinking citizen numbers (oliganthropia), weakness at naval warfare compared with Athens' triremes."
+    ],
+    forPts:[
+      "Agoge created unmatched physical endurance, iron discipline, and psychological readiness to die rather than retreat (as seen at Thermopylae).",
+      "Turned warfare into the sole focus of Spartan male identity."
+    ],
+    againstPts:[
+      "Without helots farming the land, Spartiates couldn't have trained full-time; syssitia maintained adult cohesion for decades after the agoge.",
+      "Smart tactics (using the narrow pass at Thermopylae) and hoplite equipment mattered just as much — and the agoge couldn't fix Sparta's manpower crisis or lack of a navy."
+    ],
+    tip:"Any question with an extreme word like 'entirely' or 'only' is inviting you to weigh the named factor against 2–3 other factors before giving a balanced judgement."
+  },
+  {
+    paper:"p2", marks:"15 Marks", topic:"Culture: Roman Military",
+    prompt:"'The Imperial Roman army was successful mainly because of its superior equipment.' How far do you agree?",
+    ao1:[
+      "Equipment: lorica segmentata, scutum, galea, pilum (bending shank), gladius, siege engines (ballista, onager).",
+      "Other factors: organisation (centuries/cohorts/legions + specialist auxiliaries), rigorous training & harsh discipline (decimation), engineering (Housesteads fort, bridges on Trajan's Column), tactics (testudo, wedge), and leadership (Trajan, Agrippa)."
+    ],
+    forPts:[
+      "Standardised iron armour and the pilum-plus-gladius combo gave Romans a decisive edge in close combat.",
+      "Adapted equipment to new threats — e.g. reinforced helmets/armour on the Adamklissi metopes to counter the Dacian falx."
+    ],
+    againstPts:[
+      "Equipment is useless without training, discipline, and flexible cohort tactics (e.g. testudo on Trajan's Column).",
+      "Logistics and engineering (forts like Housesteads, nightly marching camps, roads, bridges) plus auxiliary cavalry/archers let Rome win whole campaigns, not just duels."
+    ],
+    tip:"Citing specific visual evidence (Trajan's Column AND Adamklissi AND Housesteads) pushes AO1 straight into the top band."
+  },
+  {
+    paper:"p2", marks:"8 Marks", topic:"Culture: Romans at War",
+    prompt:"How useful is Trajan's Column as a historical source for understanding the Roman army on campaign?",
+    ao1:[
+      "Built in Rome (AD 113) to commemorate Trajan's two Dacian Wars (AD 101–102, 105–106).",
+      "Shows realistic details: soldiers building forts/bridges, marching in kit, lorica segmentata, testudo formation, Trajan addressing troops (adlocutio), auxiliaries fighting.",
+      "Limitations: state propaganda — glorifies Trajan (appears ~60 times), shows almost no Roman casualties, omits the gritty reality seen on Adamklissi's metopes, and high-up scenes were hard to see clearly."
+    ],
+    forPts:[
+      "Very useful for logistics, engineering, uniforms, standards, and formations — highlights that campaigning was mostly building and marching, not just fighting.",
+      "Contemporary evidence created soon after the Dacian Wars."
+    ],
+    againstPts:[
+      "Heavily biased imperial propaganda designed to celebrate Trajan's virtus and clemency; sanitises Roman losses and exaggerates Roman order vs 'chaotic' Dacians.",
+      "Needs to be cross-checked with Adamklissi (which shows real combat brutality and different armour)."
+    ],
+    tip:"For any 'How useful is Source X?' 8-marker, always cover BOTH strengths (what it reliably shows) AND limitations (purpose, audience, propaganda bias)!"
+  },
+  {
+    paper:"p2", marks:"15 Marks", topic:"Literature: Homer & Virgil",
+    prompt:"'Homer and Virgil present war as horrific and tragic rather than glorious.' How far do you agree?",
+    ao1:[
+      "Homer (Iliad): Book 5 (Diomedes' thrilling aristeia), Book 6 (Hector, Andromache & baby Astyanax; Glaucus & Diomedes' xenia), Book 22 (Hector's brutal death & corpse dragged), Book 24 (Priam & Achilles weeping together).",
+      "Virgil (Aeneid 2): Laocoon's gruesome death, burning Troy, Pyrrhus slaughtering Polites and elderly Priam at the altar, loss of Creusa, vs Aeneas' heroic pietas saving Anchises & Ascanius."
+    ],
+    forPts:[
+      "Both poets linger on civilian suffering, grief, and sacrilege — Andromache's dread of slavery, Priam's headless corpse at the altar, Aeneas losing Creusa.",
+      "Achilles' rage and desecration of Hector's body show how war dehumanises even the greatest heroes."
+    ],
+    againstPts:[
+      "Homer still celebrates martial excellence (kleos) — Diomedes' aristeia in Book 5 is exhilarating, and Hector chooses to fight for honour despite the cost.",
+      "Virgil shows nobility emerging from disaster: Aeneas' pietas and destiny to found a greater civilisation (Rome) give meaning to the tragedy."
+    ],
+    tip:"Keep quotes short and embedded (e.g. Priam's plea to 'remember your own father'; Laocoon fearing Greeks 'even bearing gifts') — examiners love crisp, relevant references over long retellings."
+  },
+  {
+    paper:"p2", marks:"15 Marks", topic:"Literature: Tyrtaeus & Horace",
+    prompt:"'Tyrtaeus and Horace give a completely unrealistic view of war.' How far do you agree? You may also refer to other prescribed texts.",
+    ao1:[
+      "Tyrtaeus (Fragment 10): glorious death in the front line for the polis, shame of the exiled coward, shocking image of the dead old man.",
+      "Horace (Odes 3.2): 'Dulce et decorum est pro patria mori', praising tough Roman youth fighting Parthians, Death catching the coward.",
+      "Contrast with Homer (Iliad 6, 22, 24) and Virgil (Aeneid 2)."
+    ],
+    forPts:[
+      "Both idealise death in battle as 'sweet and fitting' or noble, glossing over the agony, fear, and family devastation shown vividly by Homer and Virgil.",
+      "Both wrote with a clear agenda — motivating Spartan hoplites (Tyrtaeus) and supporting Augustus' military/moral revival (Horace, who himself had actually fled at Philippi!)."
+    ],
+    againstPts:[
+      "Not *completely* unrealistic: Tyrtaeus includes gruesome physical detail (the old man's bloody body in the dust) and accurately reflects real Spartan shame-culture.",
+      "Horace acknowledges the harshness of campaign life (poverty, danger, fierce enemies) — he isn't pretending war is easy, just arguing it is worth it for honour and Rome."
+    ],
+    tip:"Pointing out the nuance in Tyrtaeus/Horace (they acknowledge hardship/bloodshed even while promoting duty) is a brilliant way to avoid a simplistic answer."
+  }
+];
+
+const PLAN_WEEKS = [
+  {
+    title:"Week 1: Core Knowledge & Source Recall (Fri 18 Dec – Thu 24 Dec)",
+    desc:"Goal: lock down AO1 facts, key terms, and prescribed sources before Christmas. Keep sessions to 30–40 mins.",
+    items:[
+      { id:"w1-1", day:"Fri 18 Dec", text:"Myth & Religion 1.1–1.2: Quiz Cards 1–6 (Gods, Demeter, Heracles Olympia Metopes, Ovid & Virgil) + 10 mins Seneca." },
+      { id:"w1-2", day:"Sat 19 Dec", text:"War & Warfare Culture (Greece): Quiz Cards 25–30 (Sparta agoge/Thermopylae + Athens triremes/Salamis/Lenormant Relief)." },
+      { id:"w1-3", day:"Sun 20 Dec", text:"Myth & Religion 1.3–1.4: Quiz Cards 7–11 (Parthenon, Olympia, Pantheon, Portunus, Sacrifice, Theseus & Romulus)." },
+      { id:"w1-4", day:"Mon 21 Dec", text:"War & Warfare Culture (Rome): Quiz Cards 31–36 (Legion structure, equipment, Housesteads, Actium, Trajan's Column & Adamklissi)." },
+      { id:"w1-5", day:"Tue 22 Dec", text:"Myth & Religion 1.5–1.6: Quiz Cards 12–17 (Panathenaia, City Dionysia, Lupercalia, Saturnalia, Prima Porta, Ara Pacis, Bassae)." },
+      { id:"w1-6", day:"Wed 23 Dec", text:"War & Warfare Literature: Quiz Cards 37–46 (Iliad 5/6/22/24, Tyrtaeus, Horace Odes 3.2, Virgil Aeneid 2)." },
+      { id:"w1-7", day:"Thu 24 Dec (Light)", text:"Myth & Religion 1.7–1.8: Quiz Cards 18–24 (Death/Burial, Underworld, Orpheus & Eurydice) — quick 15-min verbal quiz, then enjoy Christmas!" }
+    ]
+  },
+  {
+    title:"Week 2: Active Testing & Essay Technique (Sun 27 Dec – Fri 1 Jan)",
+    desc:"Goal: turn knowledge into marks. Focus on 'Needs Review' cards, 8-mark source questions, and 15-mark essay plans.",
+    items:[
+      { id:"w2-1", day:"Sun 27 Dec", text:"Quick-Fire MCQ Quiz (Tab 2 — all 24 questions) + drill any 'Needs Review' cards from Week 1." },
+      { id:"w2-2", day:"Mon 28 Dec", text:"Paper 1 Essay Drill: verbally plan all 5 Myth & Religion essays in Tab 3, then write ONE timed 15-mark essay (20 mins)." },
+      { id:"w2-3", day:"Tue 29 Dec", text:"Paper 2 Essay Drill: verbally plan all 5 War & Warfare essays in Tab 3, then write ONE timed 15-mark essay (20 mins)." },
+      { id:"w2-4", day:"Wed 30 Dec", text:"Past Paper Walk-through (Untimed): Open June 2023 J199/11 Myth & Religion (QP + Insert) — answer all 1–8 mark questions, check Mark Scheme." },
+      { id:"w2-5", day:"Thu 31 Dec", text:"Past Paper Walk-through (Untimed): Open June 2023 J199/23 War & Warfare (QP + Insert) — answer all 1–8 mark questions, check Mark Scheme." }
+    ]
+  },
+  {
+    title:"Week 3: Timed Mock Simulation & Polish (Sat 2 Jan – Mock Day)",
+    desc:"Goal: build exam stamina (90 mins per paper) and fix weak spots spotted in the mark schemes.",
+    items:[
+      { id:"w3-1", day:"Sat 2 Jan", text:"Full Timed Mock — Paper 1: June 2024 J199/11 Myth & Religion (1 hr 30 mins with Insert). Mark together using the Mark Scheme & Examiners' Report." },
+      { id:"w3-2", day:"Sun 3 Jan", text:"Full Timed Mock — Paper 2: June 2024 J199/23 War & Warfare (1 hr 30 mins with Insert). Mark together using the Mark Scheme & Examiners' Report." },
+      { id:"w3-3", day:"Mon 4 – Thu 7 Jan", text:"Light daily 15-min polish: clear every remaining 'Needs Review' card, review weak prescribed sources, and re-read your 2 best 15-mark essay plans. Rest well the night before!" }
+    ]
+  }
+];
+
+// State persistence
+const STORAGE_KEY = "ocr_j199_revision_v1";
+let state = { cardStatus: {}, planDone: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  if (saved.cardStatus) state.cardStatus = saved.cardStatus;
+  if (saved.planDone) state.planDone = saved.planDone;
+} catch (e) {}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Countdown badge (3 weeks from 18 Dec 2026 -> 8 Jan 2027)
+(function updateCountdown() {
+  const target = new Date("2027-01-08T09:00:00");
+  const now = new Date();
+  const days = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById("countdownPill");
+  if (days > 1) el.textContent = `${days} days to mock`;
+  else if (days === 1) el.textContent = "Mock tomorrow!";
+  else if (days === 0) el.textContent = "Mock day — good luck!";
+  else el.textContent = "OCR J199 Revision Hub";
+})();
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("section.panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// ================= TAB 1: PARENT Q&A =================
+let qaFiltered = [...QA_CARDS];
+let qaIndex = 0;
+let qaRevealed = false;
+
+const qaPaperFilter = document.getElementById("qaPaperFilter");
+const qaTopicFilter = document.getElementById("qaTopicFilter");
+const qaStatusFilter = document.getElementById("qaStatusFilter");
+
+function populateTopics() {
+  const paper = qaPaperFilter.value;
+  const topics = [...new Set(QA_CARDS.filter(c => paper === "all" || c.paper === paper).map(c => c.topic))];
+  qaTopicFilter.innerHTML = `<option value="all">All Topics</option>` + topics.map(t => `<option value="${t}">${t}</option>`).join("");
+}
+
+function applyQaFilters(resetIdx = true) {
+  const paper = qaPaperFilter.value;
+  const topic = qaTopicFilter.value;
+  const status = qaStatusFilter.value;
+  qaFiltered = QA_CARDS.filter(c => {
+    if (paper !== "all" && c.paper !== paper) return false;
+    if (topic !== "all" && c.topic !== topic) return false;
+    const st = state.cardStatus[c.id] || "unseen";
+    if (status !== "all" && st !== status) return false;
+    return true;
+  });
+  if (resetIdx) qaIndex = 0;
+  if (qaIndex >= qaFiltered.length) qaIndex = Math.max(0, qaFiltered.length - 1);
+  qaRevealed = false;
+  renderQa();
+}
+
+function renderQa() {
+  const mastered = QA_CARDS.filter(c => state.cardStatus[c.id] === "got").length;
+  document.getElementById("qaMasteryText").textContent = `${mastered} / ${QA_CARDS.length} mastered`;
+  document.getElementById("qaProgressFill").style.width = `${Math.round((mastered / QA_CARDS.length) * 100)}%`;
+
+  const container = document.getElementById("qaCardContainer");
+  if (!qaFiltered.length) {
+    document.getElementById("qaCounter").textContent = "0 cards match filter";
+    container.innerHTML = `<p style="margin:0;color:var(--muted);">No cards match this filter — try switching back to <strong>All Cards</strong>.</p>`;
+    return;
+  }
+  const c = qaFiltered[qaIndex];
+  const st = state.cardStatus[c.id];
+  document.getElementById("qaCounter").textContent = `Card ${qaIndex + 1} of ${qaFiltered.length}`;
+
+  const statusBadge = st === "got"
+    ? `<span class="badge badge-got">Mastered</span>`
+    : st === "review"
+    ? `<span class="badge badge-review">Needs Review</span>` : "";
+
+  container.innerHTML = `
+    <div class="badges">
+      <span class="badge ${c.paper === "p1" ? "badge-p1" : "badge-p2"}">${c.paper === "p1" ? "Paper 1: Myth & Religion" : "Paper 2: War & Warfare"}</span>
+      <span class="badge badge-topic">${c.topic}</span>
+      ${statusBadge}
+    </div>
+    <div class="q-text">${c.q}</div>
+    <button class="btn btn-primary" id="toggleAnsBtn">${qaRevealed ? "Hide Answer" : "Reveal Answer & Mark-Scheme Points"}</button>
+    <div class="answer-box ${qaRevealed ? "visible" : ""}" id="ansBox">
+      <h4>Model Answer &amp; Key Mark-Scheme Points</h4>
+      <p style="margin:0 0 6px;"><strong>Summary:</strong> ${c.a}</p>
+      <ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      <div class="key-terms"><strong>Key terms / sources to listen for:</strong> ${c.terms}</div>
+    </div>
+    <div class="card-actions">
+      <div class="action-group">
+        <button class="btn" id="prevCardBtn">← Previous</button>
+        <button class="btn" id="nextCardBtn">Next →</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-green" id="markGotBtn">✓ Got it</button>
+        <button class="btn btn-amber" id="markRevBtn">↻ Needs Review</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("toggleAnsBtn").onclick = () => {
+    qaRevealed = !qaRevealed;
+    document.getElementById("ansBox").classList.toggle("visible", qaRevealed);
+    document.getElementById("toggleAnsBtn").textContent = qaRevealed ? "Hide Answer" : "Reveal Answer & Mark-Scheme Points";
+  };
+  document.getElementById("prevCardBtn").onclick = () => { qaIndex = (qaIndex - 1 + qaFiltered.length) % qaFiltered.length; qaRevealed = false; renderQa(); };
+  document.getElementById("nextCardBtn").onclick = () => { qaIndex = (qaIndex + 1) % qaFiltered.length; qaRevealed = false; renderQa(); };
+  document.getElementById("markGotBtn").onclick = () => { state.cardStatus[c.id] = "got"; saveState(); nextOrRefresh(); };
+  document.getElementById("markRevBtn").onclick = () => { state.cardStatus[c.id] = "review"; saveState(); nextOrRefresh(); };
+}
+
+function nextOrRefresh() {
+  if (qaStatusFilter.value !== "all") {
+    applyQaFilters(false);
+  } else {
+    qaIndex = (qaIndex + 1) % qaFiltered.length;
+    qaRevealed = false;
+    renderQa();
+  }
+}
+
+qaPaperFilter.addEventListener("change", () => { populateTopics(); applyQaFilters(true); });
+qaTopicFilter.addEventListener("change", () => applyQaFilters(true));
+qaStatusFilter.addEventListener("change", () => applyQaFilters(true));
+document.getElementById("qaShuffleBtn").addEventListener("click", () => {
+  for (let i = qaFiltered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [qaFiltered[i], qaFiltered[j]] = [qaFiltered[j], qaFiltered[i]];
+  }
+  qaIndex = 0; qaRevealed = false; renderQa();
+});
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("tab-qa").classList.contains("active")) return;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); document.getElementById("toggleAnsBtn")?.click(); }
+  else if (e.code === "ArrowRight") document.getElementById("nextCardBtn")?.click();
+  else if (e.code === "ArrowLeft") document.getElementById("prevCardBtn")?.click();
+  else if (e.key === "1") document.getElementById("markGotBtn")?.click();
+  else if (e.key === "2") document.getElementById("markRevBtn")?.click();
+});
+
+// ================= TAB 2: MULTIPLE CHOICE =================
+let mcqList = [];
+let mcqIdx = 0;
+let mcqScore = 0;
+let mcqAnswered = false;
+
+function startMcq() {
+  const paper = document.getElementById("mcqPaperFilter").value;
+  mcqList = MCQ_QUESTIONS.filter(q => paper === "all" || q.paper === paper).slice();
+  for (let i = mcqList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [mcqList[i], mcqList[j]] = [mcqList[j], mcqList[i]];
+  }
+  mcqIdx = 0; mcqScore = 0; mcqAnswered = false;
+  renderMcq();
+}
+
+function renderMcq() {
+  const scoreBadge = document.getElementById("mcqScoreBadge");
+  const container = document.getElementById("mcqContainer");
+  scoreBadge.textContent = `Score: ${mcqScore} / ${mcqIdx + (mcqAnswered ? 1 : 0)}`;
+
+  if (mcqIdx >= mcqList.length) {
+    const pct = Math.round((mcqScore / mcqList.length) * 100);
+    container.innerHTML = `
+      <h2 style="margin-top:0;">Quiz Complete!</h2>
+      <p style="font-size:1.15rem;">Score: <strong>${mcqScore} / ${mcqList.length} (${pct}%)</strong></p>
+      <p style="color:var(--muted);">${pct >= 80 ? "Brilliant work — rock-solid AO1 recall!" : pct >= 60 ? "Good foundation — check the missed topics in Tab 1 and retry!" : "Great warm-up — run through the Parent Q&A cards in Tab 1, then have another go."}</p>
+      <button class="btn btn-primary" onclick="startMcq()">Try Again (Reshuffled)</button>
+    `;
+    return;
+  }
+
+  const q = mcqList[mcqIdx];
+  container.innerHTML = `
+    <div class="badges">
+      <span class="badge ${q.paper === "p1" ? "badge-p1" : "badge-p2"}">${q.paper === "p1" ? "Paper 1: Myth & Religion" : "Paper 2: War & Warfare"}</span>
+      <span class="badge badge-topic">${q.topic}</span>
+      <span class="badge badge-topic">Question ${mcqIdx + 1} of ${mcqList.length}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="mcq-options">
+      ${q.opts.map((o, i) => `<button class="mcq-opt" data-idx="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+    </div>
+    <div class="mcq-explain" id="mcqExplain"></div>
+    <div class="card-actions" style="display:none;" id="mcqNextWrap">
+      <span></span>
+      <button class="btn btn-primary" id="mcqNextBtn">${mcqIdx + 1 < mcqList.length ? "Next Question →" : "See Final Score"}</button>
+    </div>
+  `;
+
+  container.querySelectorAll(".mcq-opt").forEach(btn => {
+    btn.onclick = () => {
+      if (mcqAnswered) return;
+      mcqAnswered = true;
+      const chosen = Number(btn.dataset.idx);
+      const isRight = chosen === q.ans;
+      if (isRight) mcqScore++;
+      container.querySelectorAll(".mcq-opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add("correct");
+        else if (i === chosen && !isRight) b.classList.add("wrong");
+      });
+      const exp = document.getElementById("mcqExplain");
+      exp.innerHTML = `<strong>${isRight ? "✓ Spot on!" : "✗ Not quite."}</strong> ${q.exp}`;
+      exp.classList.add("visible");
+      document.getElementById("mcqNextWrap").style.display = "flex";
+      scoreBadge.textContent = `Score: ${mcqScore} / ${mcqIdx + 1}`;
+    };
+  });
+  document.getElementById("mcqNextBtn").onclick = () => { mcqIdx++; mcqAnswered = false; renderMcq(); };
+}
+document.getElementById("mcqPaperFilter").addEventListener("change", startMcq);
+document.getElementById("mcqRestartBtn").addEventListener("click", startMcq);
+
+// ================= TAB 3: ESSAYS =================
+let allEssaysOpen = false;
+function renderEssays() {
+  const paper = document.getElementById("essayPaperFilter").value;
+  const list = ESSAYS.filter(e => paper === "all" || e.paper === paper);
+  document.getElementById("essayList").innerHTML = list.map((e, i) => `
+    <div class="card essay-card">
+      <div class="badges">
+        <span class="badge ${e.paper === "p1" ? "badge-p1" : "badge-p2"}">${e.paper === "p1" ? "Paper 1: Myth & Religion" : "Paper 2: War & Warfare"}</span>
+        <span class="badge badge-topic">${e.marks}</span>
+        <span class="badge badge-topic">${e.topic}</span>
+      </div>
+      <div class="essay-prompt">${e.prompt}</div>
+      <button class="btn btn-sm btn-primary" onclick="toggleEssay(${i})">Show / Hide Mark-Scheme Plan</button>
+      <div class="essay-plan ${allEssaysOpen ? "visible" : ""}" id="essay-plan-${i}">
+        <div class="essay-grid">
+          <div class="essay-col">
+            <h5>AO1: Sources &amp; Context</h5>
+            <ul>${e.ao1.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <div class="essay-col">
+            <h5>AO2: Agree / Main Points</h5>
+            <ul>${e.forPts.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <div class="essay-col">
+            <h5>AO2: Counter / Nuance</h5>
+            <ul>${e.againstPts.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <div class="examiner-tip"><strong>Examiner Tip:</strong> ${e.tip}</div>
+      </div>
+    </div>
+  `).join("");
+}
+window.toggleEssay = i => document.getElementById(`essay-plan-${i}`).classList.toggle("visible");
+document.getElementById("essayPaperFilter").addEventListener("change", renderEssays);
+document.getElementById("essayExpandAllBtn").addEventListener("click", () => { allEssaysOpen = !allEssaysOpen; renderEssays(); });
+
+// ================= TAB 4: 3-WEEK PLAN =================
+function renderPlan() {
+  const total = PLAN_WEEKS.reduce((s, w) => s + w.items.length, 0);
+  const done = PLAN_WEEKS.reduce((s, w) => s + w.items.filter(it => state.planDone[it.id]).length, 0);
+  document.getElementById("planCounter").textContent = `${done} of ${total} sessions completed`;
+  document.getElementById("planProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+
+  document.getElementById("planContainer").innerHTML = PLAN_WEEKS.map(w => `
+    <div class="card week-card">
+      <h3>${w.title}</h3>
+      <p class="week-desc">${w.desc}</p>
+      <ul class="plan-list">
+        ${w.items.map(it => {
+          const checked = !!state.planDone[it.id];
+          return `<li class="plan-item ${checked ? "done" : ""}">
+            <input type="checkbox" id="chk-${it.id}" ${checked ? "checked" : ""} onchange="togglePlan('${it.id}')">
+            <label for="chk-${it.id}"><span class="plan-day">${it.day}:</span>${it.text}</label>
+          </li>`;
+        }).join("")}
+      </ul>
+    </div>
+  `).join("");
+}
+window.togglePlan = id => {
+  state.planDone[id] = !state.planDone[id];
+  saveState();
+  renderPlan();
+};
+
+// Reset button
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (confirm("Reset all mastered cards and ticked revision sessions?")) {
+    state = { cardStatus: {}, planDone: {} };
+    saveState();
+    applyQaFilters(true);
+    renderPlan();
+  }
+});
+
+// Init
+populateTopics();
+applyQaFilters(true);
+startMcq();
+renderEssays();
+renderPlan();
+</script>
+</body>
+</html>
